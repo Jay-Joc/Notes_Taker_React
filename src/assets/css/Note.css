@@ -1,0 +1,59 @@
+.cardContainer {
+  background-color: grey;
+  padding: 1rem 0.5rem;
+  border-radius: 1rem;
+}
+
+.cardContainer {
+  display: flex;
+  flex-direction: column;
+}
+
+.titleContainer {
+  padding-bottom: 8px;
+}
+
+.cardContainer .title {
+  font-size: 1.2rem;
+  font-weight: bold;
+  line-height: 1.2;
+  overflow: hidden;
+  text-align: start;
+}
+
+.cardBody {
+  overflow: hidden;
+  font-size: 1rem;
+  margin: 0.5rem 0;
+  font-weight: lighter;
+}
+
+.cardFooter {
+  display: flex;
+  justify-content: space-between;
+}
+
+.read {
+  font-size: 0.9rem;
+  font-weight: 100;
+  color: rgb(67, 62, 62);
+}
+
+.time {
+  font-size: 0.9rem;
+  font-weight: 100;
+  color: rgb(67, 62, 62);
+}
+
+.edit {
+  color: rgb(92, 177, 220);
+  font-size: 1rem;
+  cursor: pointer;
+  margin-right: 0.5rem;
+}
+
+.delete {
+  color: red;
+  cursor: pointer;
+  font-size: 1rem;
+}
