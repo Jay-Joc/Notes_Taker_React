@@ -5,9 +5,11 @@ import Note from "./Note";
 import AddNote from "./AddNote";
 import NoteDetails from "./NoteDetails";
 function Home() {
+  const [addNote, setAddNote] = useState(false);
+  const [viewNote, setViewNote] = useState(false);
   return (
     <>
-      <Navbar />
+      <Navbar setAddNote={setAddNote} />
       <div className="hero">
         <div className="searchWrapper">
           <input id="takeInput" type="text" placeholder="Search..." />
@@ -16,24 +18,11 @@ function Home() {
           </button>
         </div>
       </div>
-
       <div className="noteContainer">
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
-        <Note />
+        <Note viewCard={setViewNote} />
       </div>
-      {/* <AddNote />
-      <NoteDetails /> */}
+      {addNote && <AddNote setAddNote={setAddNote} />}
+      {viewNote && <NoteDetails setViewNote={setViewNote} />}
     </>
   );
 }

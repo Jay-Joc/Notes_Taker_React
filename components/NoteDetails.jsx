@@ -1,11 +1,16 @@
 import { FaArrowLeft } from "react-icons/fa";
 
-function NoteDetails() {
+function NoteDetails({ setViewNote }) {
   return (
     <div className="noteDetails">
       <div className="details">
         <div className="detail">
-          <FaArrowLeft className="arrow" />
+          <FaArrowLeft
+            onClick={() => {
+              setViewNote(false);
+            }}
+            className="arrow"
+          />
           <h1>Note Details</h1>
         </div>
         <div className="titleDetails">

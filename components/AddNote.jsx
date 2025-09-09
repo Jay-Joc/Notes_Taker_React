@@ -1,16 +1,29 @@
 import { GoX } from "react-icons/go";
 
-function AddNote() {
+function AddNote({ setAddNote }) {
   return (
-    <div className="addContainer">
+    <div
+      // onClick={() => {
+      //   setAddNote("true");
+      // }}
+      className="addContainer"
+    >
       <div className="note">
         <div className="head">
           <h1>Add Note</h1>
-          <GoX  className="remove"/>
+          <GoX
+            onClick={() => {
+              setAddNote(false);
+            }}
+            className="remove"
+          />
         </div>
         <div className="contain">
           <input type="text" placeholder="Title" className="getInput"></input>
-          <textarea placeholder="enter your note" className="textArea"></textarea>
+          <textarea
+            placeholder="enter your note"
+            className="textArea"
+          ></textarea>
         </div>
 
         <div className="btns">

@@ -1,9 +1,14 @@
 import { FaRegEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 
-function Note() {
+function Note({ viewCard }) {
   return (
-    <div className="cardContainer">
+    <div
+      className="cardContainer"
+      onClick={() => {
+        viewCard(true);
+      }}
+    >
       <div className="titleContainer">
         <h1 className="title">
           Lorem, ipsum dolor sit amet consectetur adipisicing elit. Est, dicta.
@@ -17,7 +22,14 @@ function Note() {
           aspernatur maxime inventore?
         </p>
       </div>
-      <span className="read">read more</span>
+      <span
+        className="read"
+        onClick={() => {
+          viewCard(true);
+        }}
+      >
+        read more
+      </span>
       <div className="cardFooter">
         <span className="time">{new Date().toDateString()}</span>
         <div className="cardFuncions">

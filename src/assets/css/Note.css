@@ -37,6 +37,7 @@
   font-size: 0.9rem;
   font-weight: 100;
   color: rgb(67, 62, 62);
+  cursor: pointer;
 }
 
 .time {
