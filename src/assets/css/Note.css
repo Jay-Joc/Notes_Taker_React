@@ -26,6 +26,11 @@
   font-size: 1rem;
   margin: 0.5rem 0;
   font-weight: lighter;
+    overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;      /* show only 3 lines */
+  line-clamp: 3;              /* standard property for compatibility */
+  -webkit-box-orient: vertical;
 }
 
 .cardFooter {

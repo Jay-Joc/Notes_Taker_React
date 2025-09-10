@@ -1,6 +1,5 @@
 import { VscColorMode } from "react-icons/vsc";
 import { IoMdAddCircleOutline } from "react-icons/io";
-
 function Navbar({ setAddNote }) {
   return (
     <div className="navbar">
