@@ -1,6 +1,9 @@
 import { FaArrowLeft } from "react-icons/fa";
+import { useContext } from "react";
+import Note_Store from "../public/Note_Store";
 
-function NoteDetails({ setViewNote, notes }) {
+function NoteDetails() {
+  const { setViewNote, notes } = useContext(Note_Store);
   return (
     <>
       {notes.map((data, index) => (

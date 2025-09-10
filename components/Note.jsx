@@ -1,8 +1,10 @@
 import { FaRegEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
-import AddNote from "./AddNote";
+import { useContext } from "react";
+import Note_Store from "../public/Note_Store";
 
-function Note({ viewCard, notes, setNotes, setUpdate }) {
+function Note() {
+  const { setViewNote, notes, setNotes, setUpdateNote } = useContext(Note_Store);
   const deleteNote = (index) => {
     const newNotes = notes.filter((_, noteIndex) => index !== noteIndex);
     setNotes(newNotes);
@@ -16,7 +18,7 @@ function Note({ viewCard, notes, setNotes, setUpdate }) {
           className="cardContainer"
           onClick={() => {
             // is also working when i am clicking on updatenote logo
-            viewCard(true);
+            setViewNote(true);
             e.stopPropagation();
           }}
         >
@@ -31,7 +33,7 @@ function Note({ viewCard, notes, setNotes, setUpdate }) {
             <span
               className="read"
               onClick={() => {
-                viewCard(true);
+                setViewNote(true);
                 e.stopPropagation();
               }}
             >
@@ -43,7 +45,7 @@ function Note({ viewCard, notes, setNotes, setUpdate }) {
                 <button
                   className="edit"
                   onClick={(e) => {
-                    setUpdate(index);
+                    setUpdateNote(index);
                     e.stopPropagation();
                   }}
                 >

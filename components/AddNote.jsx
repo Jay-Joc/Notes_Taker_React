@@ -1,5 +1,10 @@
+import { useContext } from "react";
 import { GoX } from "react-icons/go";
-function AddNote({ setAddNote, saveNote, title, note, setTitle, setNote }) {
+import Note_Store from "../public/Note_Store";
+function AddNote() {
+  const { setAddNote, saveNote, title, note, setTitle, setNote } =
+    useContext(Note_Store);
+
   console.log(title, " " + note);
   const clear = () => {
     setTitle("");

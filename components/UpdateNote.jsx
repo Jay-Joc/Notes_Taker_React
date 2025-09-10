@@ -1,28 +1,22 @@
-import { useEffect } from "react";
+import { useContext, useEffect } from "react";
 import { GoX } from "react-icons/go";
-function UpdateNote({
-  setUpdate,
-  updateIndex,
-  notes,
-  setNotes,
-  title,
-  setTitle,
-  note,
-  setNote,
-}) {
-  const Update = () => {
-    const noteBefore = [...notes];
-    noteBefore[updateIndex] = { title: title, body: note };
-    setNotes(noteBefore);
-    setUpdate(null);  //it will close the update model
-    setTitle("");
-    setNote("");
-  };
+import Note_Store from "../public/Note_Store";
+function UpdateNote() {
+  const {
+    setUpdateNote,
+    updateNote,
+    notes,
+    title,
+    setTitle,
+    note,
+    setNote,
+    Update,
+  } = useContext(Note_Store);
 
   useEffect(() => {
-    updateIndex !== null && setTitle(notes[updateIndex].title);
-    setNote(notes[updateIndex].body);
-  }, [updateIndex, notes]);
+    updateNote !== null && setTitle(notes[updateNote].title);
+    setNote(notes[updateNote].body);
+  }, [updateNote, notes]);
 
   return (
     <div className="addContainer">
@@ -31,7 +25,7 @@ function UpdateNote({
           <h1>Update Note</h1>
           <GoX
             onClick={() => {
-              setUpdate(null);
+              setUpdateNote(null);
             }}
             className="remove"
           />

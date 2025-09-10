@@ -5,27 +5,14 @@ import Note from "./Note";
 import AddNote from "./AddNote";
 import NoteDetails from "./NoteDetails";
 import UpdateNote from "./UpdateNote";
-
+import Note_Store from "../public/Note_Store";
+import { useContext } from "react";
 function Home() {
-  const [addNote, setAddNote] = useState(false);
-  const [viewNote, setViewNote] = useState(false);
-  const [updateNote, setUpdateNote] = useState(null);
-  const [notes, setNotes] = useState([]);
-  const [title, setTitle] = useState("");
-  const [note, setNote] = useState("");
-
-  const saveNote = () => {
-    if (!title?.trim() || !note?.trim()) return;
-    const data = [...notes, { title: title, body: note }];
-    setNotes(data);
-    setTitle("");
-    setNote("");
-    setAddNote(false);
-  };
+  const { addNote, updateNote, viewNote } = useContext(Note_Store);
 
   return (
     <>
-      <Navbar setAddNote={setAddNote} />
+      <Navbar />
       <div className="hero">
         <div className="searchWrapper">
           <input id="takeInput" type="text" placeholder="Search..." />
@@ -35,43 +22,11 @@ function Home() {
         </div>
       </div>
       <div className="noteContainer">
-        <Note
-          viewCard={setViewNote}
-          notes={notes}
-          setNotes={setNotes}
-          update={updateNote}
-          setUpdate={setUpdateNote}
-        />
+        <Note />
       </div>
-      {addNote && (
-        <AddNote
-          saveNote={saveNote}
-          title={title}
-          setTitle={setTitle}
-          note={note}
-          setNote={setNote}
-          setAddNote={setAddNote}
-        />
-      )}
-      {viewNote && (
-        <NoteDetails
-          setViewNote={setViewNote}
-          notes={notes}
-          setNote={setNote}
-        />
-      )}
-      {updateNote !== null && (
-        <UpdateNote
-          setUpdate={setUpdateNote}
-          updateIndex={updateNote}
-          notes={notes}
-          setNotes={setNotes}
-          title={title}
-          setTitle={setTitle}
-          note={note}
-          setNote={setNote}
-        />
-      )}
+      {addNote && <AddNote />}
+      {viewNote && <NoteDetails />}
+      {updateNote !== null && <UpdateNote />}
     </>
   );
 }
