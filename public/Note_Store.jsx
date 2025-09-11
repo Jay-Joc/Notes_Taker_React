@@ -27,6 +27,12 @@ export const NoteProvider = ({ children }) => {
     setTitle("");
     setNote("");
   };
+
+  const clear = () => {
+    setTitle("");
+    setNote("");
+  };
+
   return (
     <Note_Store.Provider
       value={{
@@ -44,6 +50,7 @@ export const NoteProvider = ({ children }) => {
         note,
         setNote,
         Update,
+        clear,
       }}
     >
       {children}

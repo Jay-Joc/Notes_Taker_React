@@ -2,21 +2,11 @@ import { useContext } from "react";
 import { GoX } from "react-icons/go";
 import Note_Store from "../public/Note_Store";
 function AddNote() {
-  const { setAddNote, saveNote, title, note, setTitle, setNote } =
+  const { setAddNote, saveNote, title, note, setTitle, setNote, clear } =
     useContext(Note_Store);
 
-  console.log(title, " " + note);
-  const clear = () => {
-    setTitle("");
-    setNote("");
-  };
   return (
-    <div
-      // onClick={() => {
-      //   setAddNote(false);
-      // }}
-      className="addContainer"
-    >
+    <div className="addContainer">
       <div className="note1">
         <div className="head">
           <h1>Add Note</h1>

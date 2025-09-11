@@ -37,16 +37,22 @@
 
 .viewTitle {
   font-weight: 700;
+  padding: 10px;
 }
 
 .titleDetails {
   padding: 20px;
 }
 
+.titleDetails p{
+  padding: 10px;
+}
+
 .titleDetails span {
   font-size: 1.1rem;
   color: rgb(182, 180, 180);
   font-style: italic;
+  padding: 10px;
 }
 
 @media (max-width: 768px) {
