@@ -13,7 +13,7 @@
 
 .note1 {
   background-color: #f3f3f0;
-  width: 50%;
+  width: 70%;
   height: 70%;
   border-radius: 0.5rem;
   position: relative;
@@ -102,7 +102,7 @@
 
 @media (max-width:580px) {
   .note1 {
-    width: 70%;
+    width: 80%;
     height: 50%;
   }
 }

@@ -134,3 +134,15 @@ body {
     grid-template-columns: repeat(1, 1fr);
   }
 }
+
+@media (width<462px) {
+  .darkMode {
+    width: 80px;
+    height: 30px;
+    gap: 1px;
+  }
+
+  .darkMode .palette {
+    padding: 8px 8px;
+  }
+}
