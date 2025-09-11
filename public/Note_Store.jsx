@@ -1,5 +1,5 @@
 import { createContext } from "react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 const Note_Store = createContext();
 
 export const NoteProvider = ({ children }) => {
@@ -9,6 +9,8 @@ export const NoteProvider = ({ children }) => {
   const [notes, setNotes] = useState([]);
   const [title, setTitle] = useState("");
   const [note, setNote] = useState("");
+  const [colorHover, setColorHover] = useState(false);
+  const [colorMode, setColorMode] = useState("");
 
   const saveNote = () => {
     if (!title?.trim() || !note?.trim()) return;
@@ -33,6 +35,37 @@ export const NoteProvider = ({ children }) => {
     setNote("");
   };
 
+  const handleMode = (palette) => {
+    setColorMode(palette.color);
+  };
+
+  useEffect(() => {
+    document.body.style.backgroundColor = colorMode;
+  }, [colorMode]);
+
+  const colorPalette = [
+    {
+      id: 1,
+      color: "#121212",
+      colorName: "color1",
+    },
+    {
+      id: 2,
+      color: "#299dc7",
+      colorName: "color2",
+    },
+    {
+      id: 3,
+      color: "rgba(59, 12, 117, 0.98)",
+      colorName: "color3",
+    },
+    {
+      id: 4,
+      color: "#a663c3",
+      colorName: "color4",
+    },
+  ];
+
   return (
     <Note_Store.Provider
       value={{
@@ -51,6 +84,12 @@ export const NoteProvider = ({ children }) => {
         setNote,
         Update,
         clear,
+        colorHover,
+        setColorHover,
+        colorPalette,
+        colorMode,
+        setColorMode,
+        handleMode,
       }}
     >
       {children}

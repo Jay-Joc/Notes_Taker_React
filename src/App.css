@@ -25,12 +25,49 @@ body {
   position: fixed;
   top: 0;
   z-index: 10;
-  box-shadow: 8px 1px 9px rgb(187, 89, 89);
+}
+
+.darkMode {
+  width: 140px;
+  height: 35px;
+  border: 1px solid black;
+  display: flex;
+  justify-content: center;
+  gap: 4px;
+  border-radius: 20px;
+  padding: 6px 0;
+  position: absolute;
+  right: 85px;
+  background-color: rgb(213, 209, 213);
+}
+
+.darkMode .palette:hover {
+  border: 1px solid white;
+}
+
+.darkMode .palette {
+  padding: 0px 11px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.darkMode .color1 {
+  background-color: #121212;
+}
+.darkMode .color2 {
+  background-color: #39b3df;
+}
+.darkMode .color3 {
+  background-color: rgba(59, 12, 117, 0.98);
+}
+.darkMode .color4 {
+  background-color: #a663c3;
 }
 
 .mode {
   display: flex;
   gap: 0.5rem;
+  position: relative;
 }
 
 .navbar .mode .icons {
