@@ -1,10 +1,11 @@
 import { FaRegEdit } from "react-icons/fa";
 import { MdDelete } from "react-icons/md";
 import { useContext } from "react";
-import Note_Store from "../public/Note_Store";
+import Note_Store from "../Store/Note_Store";
 
 function Note() {
-  const { setViewNote, notes, setNotes, setUpdateNote } = useContext(Note_Store);
+  const { setViewNote, notes, setNotes, setUpdateNote } =
+    useContext(Note_Store);
   const deleteNote = (index) => {
     const newNotes = notes.filter((_, noteIndex) => index !== noteIndex);
     setNotes(newNotes);

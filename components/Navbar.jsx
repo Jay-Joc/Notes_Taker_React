@@ -1,7 +1,7 @@
 import { VscColorMode } from "react-icons/vsc";
 import { IoMdAddCircleOutline } from "react-icons/io";
 import { useContext, useState } from "react";
-import Note_Store from "../public/Note_Store";
+import Note_Store from "../Store/Note_Store";
 
 function Navbar() {
   const { setAddNote, colorHover, setColorHover, colorPalette, handleMode } =

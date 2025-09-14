@@ -5,7 +5,7 @@ import Note from "./Note";
 import AddNote from "./AddNote";
 import NoteDetails from "./NoteDetails";
 import UpdateNote from "./UpdateNote";
-import Note_Store from "../public/Note_Store";
+import Note_Store from "../Store/Note_Store";
 import { useContext } from "react";
 function Home() {
   const { addNote, updateNote, viewNote } = useContext(Note_Store);
