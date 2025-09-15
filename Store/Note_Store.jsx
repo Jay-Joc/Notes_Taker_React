@@ -11,10 +11,12 @@ export const NoteProvider = ({ children }) => {
   const [note, setNote] = useState("");
   const [colorHover, setColorHover] = useState(false);
   const [colorMode, setColorMode] = useState("");
+  const [search, setSearch] = useState("");
+  const [noteSelected, setNoteSelected] = useState(null);
 
   const saveNote = () => {
     if (!title?.trim() || !note?.trim()) return;
-    const data = [...notes, { title: title, body: note }];
+    const data = [...notes, { id: Date.now(), title: title, body: note }];
     setNotes(data);
     setTitle("");
     setNote("");
@@ -22,9 +24,10 @@ export const NoteProvider = ({ children }) => {
   };
 
   const Update = () => {
-    const noteBefore = [...notes];
-    noteBefore[updateNote] = { title: title, body: note };
-    setNotes(noteBefore);
+    const updateNotes = notes.map((data) =>
+      data.id === updateNote ? { ...data, title: title, body: note } : data
+    );
+    setNotes(updateNotes);
     setUpdateNote(null); //it will close the update model
     setTitle("");
     setNote("");
@@ -66,6 +69,21 @@ export const NoteProvider = ({ children }) => {
     },
   ];
 
+  const deleteNote = (id) => {
+    const newNotes = notes.filter((note) => id !== note.id);
+    setNotes(newNotes);
+  };
+
+  const filterNotes = () =>
+    notes.filter(
+      (filterNote) =>
+        filterNote.title.toLowerCase().includes(search.toLowerCase()) ||
+        filterNote.body.toLowerCase().includes(search.toLowerCase())
+    );
+
+  const hasSearched = search.trim().length > 0;
+  const Notes = hasSearched ? filterNotes() : notes;
+
   return (
     <Note_Store.Provider
       value={{
@@ -90,6 +108,13 @@ export const NoteProvider = ({ children }) => {
         colorMode,
         setColorMode,
         handleMode,
+        search,
+        setSearch,
+        filterNotes,
+        deleteNote,
+        Notes,
+        noteSelected,
+        setNoteSelected,
       }}
     >
       {children}

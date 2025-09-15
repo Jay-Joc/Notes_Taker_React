@@ -14,9 +14,14 @@ function UpdateNote() {
   } = useContext(Note_Store);
 
   useEffect(() => {
-    updateNote !== null && setTitle(notes[updateNote].title);
-    setNote(notes[updateNote].body);
-  }, [updateNote, notes]);
+    if (updateNote !== null) {
+      const noteToEdit = notes.find((n) => n.id === updateNote);
+      if (noteToEdit) {
+        setTitle(noteToEdit.title);
+        setNote(noteToEdit.body);
+      }
+    }
+  }, [updateNote, notes, setTitle, setNote]);
 
   return (
     <div className="addContainer">

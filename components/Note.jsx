@@ -4,22 +4,18 @@ import { useContext } from "react";
 import Note_Store from "../Store/Note_Store";
 
 function Note() {
-  const { setViewNote, notes, setNotes, setUpdateNote } =
+  const { setViewNote, setUpdateNote, deleteNote, setNoteSelected, Notes } =
     useContext(Note_Store);
-  const deleteNote = (index) => {
-    const newNotes = notes.filter((_, noteIndex) => index !== noteIndex);
-    setNotes(newNotes);
-  };
 
   return (
     <>
-      {notes.map((data, index) => (
+      {Notes.map((data) => (
         <div
-          key={index}
+          key={data.id}
           className="cardContainer"
-          onClick={() => {
-            // is also working when i am clicking on updatenote logo
+          onClick={(e) => {
             setViewNote(true);
+            setNoteSelected(data);
             e.stopPropagation();
           }}
         >
@@ -33,9 +29,10 @@ function Note() {
             </div>
             <span
               className="read"
-              onClick={() => {
+              onClick={(e) => {
                 setViewNote(true);
                 e.stopPropagation();
+                setNoteSelected(data);
               }}
             >
               read more
@@ -46,7 +43,7 @@ function Note() {
                 <button
                   className="edit"
                   onClick={(e) => {
-                    setUpdateNote(index);
+                    setUpdateNote(data.id);
                     e.stopPropagation();
                   }}
                 >
@@ -55,7 +52,7 @@ function Note() {
                 <button
                   className="delete"
                   onClick={(e) => {
-                    deleteNote(index);
+                    deleteNote(data.id);
                     e.stopPropagation();
                   }}
                 >
